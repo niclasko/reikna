@@ -58,7 +58,8 @@ p{font-size:1rem;color:var(--gray);line-height:1.7}
   padding:14px clamp(20px,4vw,48px);
 }
 .nav-logo svg{height:28px;width:auto}
-.nav-links{display:flex;gap:6px}
+.nav-spacer{width:clamp(40px,10vw,120px);flex-shrink:1}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .nav-links a{
   padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:600;
   letter-spacing:.04em;transition:all .25s ease;color:var(--gray);
@@ -386,21 +387,114 @@ p{font-size:1rem;color:var(--gray);line-height:1.7}
 }
 .footer p{font-size:.75rem;color:var(--gray-dark)}
 
-/* ── RESPONSIVE ──────────────────────────────────── */
+/* ── RESPONSIVE — TABLET ─────────────────────────── */
+@media(max-width:1024px){
+  .grid-2{grid-template-columns:1fr}
+  .dual-track{grid-template-columns:1fr;gap:0}
+  .track-connector{flex-direction:row;padding:12px 0}
+  .track-connector .line{height:2px;width:40%;flex:none}
+  .site-card-img{height:160px}
+}
+
+/* ── RESPONSIVE — MOBILE ─────────────────────────── */
 @media(max-width:768px){
-  .dual-track{grid-template-columns:1fr;gap:16px}
+  :root{--section-pad:clamp(40px,8vw,80px)}
+
+  /* Nav: hamburger-free compact layout */
+  .sticky-nav .nav-inner{padding:10px 16px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:6px 8px;font-size:.68rem;letter-spacing:.02em}
+  .nav-logo img{height:22px !important}
+
+  /* Hero */
+  .hero{min-height:85vh}
+  .hero-content{margin:0 auto;padding:120px 20px 60px;text-align:left}
+  .hero-content p{font-size:1rem}
+
+  /* Quadrant */
+  .quadrant-circle{width:90vw;height:90vw}
+  .quadrant-cell{padding:10px;border-radius:12px}
+  .quadrant-cell h3{font-size:.85rem;margin-bottom:4px}
+  .quadrant-cell p{font-size:.65rem;line-height:1.3}
+  .quadrant-icon{width:32px;height:32px;margin-bottom:8px;border-radius:8px}
+  .quadrant-icon svg{width:16px;height:16px}
+  .quadrant-center{width:90px;height:90px}
+  .quadrant-center .label{font-size:.5rem}
+  .quadrant-center strong{font-size:.65rem}
+  .quadrant-header{margin-bottom:32px}
+
+  /* Grids */
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+
+  /* Cards */
+  .card{padding:20px;border-radius:12px}
+  .stat-card{padding:24px 16px}
+
+  /* Chart */
+  .chart-wrapper{padding:20px}
+  .bar-chart{height:140px;gap:8px}
+  .bar-value{font-size:.6rem}
+  .bar-label{font-size:.6rem}
+
+  /* Dual track */
+  .dual-track{grid-template-columns:1fr;gap:0;margin:24px 0}
+  .track{padding:20px;border-radius:12px}
   .track-connector{flex-direction:row;padding:8px 0}
-  .track-connector .line{height:2px;width:100%}
-  .flow{gap:4px}
-  .flow-step{min-width:80px;padding:12px 8px}
-  .flow-circle{width:40px;height:40px;font-size:1rem}
-  .bar-chart{height:150px}
-  .nav-links a{padding:8px 10px;font-size:.72rem}
-  .quadrant-cell{padding:12px}
-  .quadrant-cell h3{font-size:.9rem}
-  .quadrant-cell p{font-size:.7rem}
-  .quadrant-center{width:100px;height:100px}
-  .quadrant-center strong{font-size:.72rem}
+  .track-connector .line{height:2px;width:30%;flex:none}
+
+  /* Funnel */
+  .funnel-step{padding:14px 16px;gap:12px}
+  .funnel-info strong{font-size:.85rem}
+  .funnel-info span{font-size:.72rem}
+
+  /* Flow diagram */
+  .flow{flex-direction:column;gap:0;margin:24px 0}
+  .flow-step{flex-direction:row;min-width:unset;width:100%;padding:14px 16px;gap:14px;text-align:left}
+  .flow-circle{width:44px;height:44px;font-size:1.1rem;flex-shrink:0}
+  .flow-step span{font-size:.85rem}
+  .flow-step small{max-width:unset;font-size:.75rem}
+  .flow-arrow{transform:rotate(90deg);font-size:1rem;margin:4px 0;align-self:center}
+
+  /* Timeline */
+  .timeline{padding-left:32px;margin:24px 0}
+  .timeline-item{padding-left:14px;margin-bottom:24px}
+  .timeline-item::before{left:-23px;width:12px;height:12px}
+  .timeline::before{left:11px}
+
+  /* Team boxes */
+  .team-box{padding:24px}
+
+  /* Site cards */
+  .site-card-img{height:140px}
+  .site-card-body{padding:16px}
+  .site-facts{gap:8px}
+
+  /* Closing */
+  .closing{min-height:60vh}
+  .closing-content{padding:60px 20px}
+  .closing-content p{font-size:.95rem}
+  .closing-badge{padding:12px 20px;font-size:.8rem;flex-wrap:wrap;justify-content:center;text-align:center}
+
+  /* Section headers */
+  .section-header{margin-bottom:clamp(28px,5vw,48px)}
+  .subsection{margin-bottom:clamp(32px,6vw,56px)}
+}
+
+/* ── RESPONSIVE — SMALL MOBILE ───────────────────── */
+@media(max-width:400px){
+  .nav-links a{padding:5px 6px;font-size:.62rem}
+  .nav-logo img{height:18px !important}
+  .hero-content h1{font-size:1.8rem}
+  .quadrant-circle{width:92vw;height:92vw}
+  .quadrant-cell h3{font-size:.75rem}
+  .quadrant-cell p{display:none}
+  .quadrant-center{width:72px;height:72px}
+  .quadrant-center .label{display:none}
+  .quadrant-center strong{font-size:.6rem}
+  .stat-value{font-size:1.6rem}
+  .bar-chart{height:110px;gap:4px}
+  .bar-value{font-size:.5rem}
+  .closing-badge{font-size:.72rem;padding:10px 14px}
 }
 </style>
 </head>
@@ -411,7 +505,7 @@ p{font-size:1rem;color:var(--gray);line-height:1.7}
 <!-- ════════════════════════════════════════════════ -->
 <nav class="sticky-nav" id="stickyNav">
   <div class="nav-inner">
-    <div style="width:120px"></div>
+    <div class="nav-spacer"></div>
     <div class="nav-links">
       <a href="#commercial" data-section="commercial">Commercial</a>
       <a href="#judgement" data-section="judgement">Judgement</a>
